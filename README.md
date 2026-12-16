@@ -111,3 +111,24 @@ on a fresh isolated WebOS guest desktop. Use `touch=True` for an emulated
 phone. The test creates temporary projects, verifies the downloaded STL,
 and simulates an identical replacement during export confirmation. Close
 the disposable browser context after the check.
+
+## Reviewed chat controls
+
+On supported signed-in desktops, enable app commands in your chat and
+keep Replicad visible beside it. Approve **Share parameters** to share
+the shape, dimensions, hole settings, edit status and revision. The
+filename stays in the local confirmation. Review any proposed changes
+and choose **Apply parameters** only to replace the visible draft.
+Use **Build preview** to verify the result and **Save project** to keep it.
+No command saves a project, creates an export or runs a preview.
+
+Changing the project, editing its parameters, hiding its window or
+leaving the chat retires a pending review. Inspect the current model
+again before applying changes. Guest sessions, single-window phone
+mode and hosts without review support keep the manual controls.
+
+The command IDs are `inspect-model-v2` and `set-parameters-v2`.
+Inspection accepts an empty object. Applying parameters requires the
+inspected revision and all eight model fields. Both replies contain
+only `model`, `revision` and `dirty`. The host must provide the current
+session, a registry document binding, and a trusted per-request review.
