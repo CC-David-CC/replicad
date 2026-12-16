@@ -93,3 +93,21 @@ revisions are rejected. The command updates the normal parameters and dirty
 state. Use Build preview and Save project in the app; changing parameters does
 not automatically build geometry. A preview is not a manufacturing check.
 These commands do not provide remote agent access.
+
+## Keeping a guest draft
+
+Guest projects and model exports stay in this tab. In Files, select each
+file and choose **Download** before leaving. If a saved project moves or
+another file takes its place, the old window keeps your parameters. Expand
+**Project location**, choose a different filename, then use **Save project**
+to keep the draft. Reopen the current copy from Files.
+
+## Local checks
+
+Run `npm run test:reference` to check model validation, selection identity
+and conditional writes. Run the Playwright helper in
+`tests/workflows/guest_project.py` with `check_project(page, touch=False)`
+on a fresh isolated WebOS guest desktop. Use `touch=True` for an emulated
+phone. The test creates temporary projects, verifies the downloaded STL,
+and simulates an identical replacement during export confirmation. Close
+the disposable browser context after the check.
